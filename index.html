@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e1a" />
+  <meta name="description" content="DEFLEKTOR — a one-button retro shield-bouncer. Offline, no deps, 60fps." />
+  <title>DEFLEKTOR — one-button shield bouncer</title>
+  <link rel="icon" href="data:image/svg+xml,
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>
+      <rect width='32' height='32' rx='6' fill='%230b0e1a'/>
+      <circle cx='16' cy='16' r='6' fill='%23ff3c6f'/>
+      <path d='M5 16a11 11 0 0 1 8-10' fill='none' stroke='%2327e0c0' stroke-width='3' stroke-linecap='round'/>
+    </svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><b>DEFLEKTOR</b><small>SHIELD BOUNCER</small></div>
+    <div class="scores" aria-live="polite"><div>BEST<b id="best">0</b></div></div>
+  </header>
+
+  <main id="stage" aria-label="Game area. Hold left or right side to spin the shield.">
+    <canvas id="game" width="480" height="480" role="img" aria-label="Deflektor game canvas"></canvas>
+    <div id="toast" role="status"></div>
+  </main>
+
+  <nav class="controls" aria-label="Game controls">
+    <button id="shareBtn" type="button">🔗 Brag</button>
+    <button id="pauseBtn" type="button" aria-label="Pause">⏸</button>
+    <button id="muteBtn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+    <button id="motionBtn" type="button" aria-label="Reduced motion" aria-pressed="false">🎞️ full</button>
+  </nav>
+
+  <p class="hint">
+    Hold <kbd>←</kbd>/<kbd>→</kbd> (or left/right side of screen) to spin the shield ·
+    <kbd>Space</kbd> reverse · <kbd>P</kbd> pause · <kbd>M</kbd> mute · <kbd>R</kbd> retry<br />
+    Bounce the gold orbs with your shield arc. Don't let them touch the core.
+  </p>
+
+  <script src="game.js"></script>
+</body>
+</html>
